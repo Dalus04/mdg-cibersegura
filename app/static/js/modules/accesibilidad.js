@@ -127,10 +127,22 @@ function initErrorFocusManagement() {
     return;
   }
 
+  const evalAlert = document.getElementById('alerta-formulario-eval');
+  if (evalAlert) {
+    evalAlert.focus();
+    return;
+  }
+
   const firstErrorAlert = document.querySelector('.mensaje-error');
   if (firstErrorAlert && !firstErrorAlert.hasAttribute('tabindex')) {
     firstErrorAlert.setAttribute('tabindex', '-1');
     firstErrorAlert.focus();
+    return;
+  }
+
+  const resumenResultado = document.getElementById('resumen-resultado');
+  if (resumenResultado) {
+    resumenResultado.focus();
   }
 }
 
