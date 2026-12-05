@@ -145,19 +145,6 @@
   padding-top: 0.5rem;
 }
 
-.enlace-secundario-actividad {
-  background-color: transparent !important;
-  color: var(--color-primario) !important;
-  border: 1.5px solid var(--borde-fuerte) !important;
-}
-
-.enlace-secundario-actividad:hover,
-.enlace-secundario-actividad:focus {
-  background-color: var(--superficie-tonal) !important;
-  border-color: var(--color-primario) !important;
-  color: var(--color-primario) !important;
-}
-
 /* Pantalla de Actividad / Simulación */
 .actividad-contenedor {
   max-width: var(--ancho-lectura);
@@ -166,6 +153,16 @@
 
 .encabezado-actividad {
   margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--borde-sutil);
+}
+
+.encabezado-actividad h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  margin: 0 0 0.75rem;
 }
 
 .metadatos-actividad {
@@ -178,49 +175,59 @@
 
 .etiqueta-tema-padre {
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--texto-meta);
   font-weight: 600;
 }
 
 .introduccion-actividad {
-  font-size: 1.05rem;
-  color: #334155;
+  font-size: 1.02rem;
+  color: var(--texto-secundario);
   line-height: 1.6;
+  margin: 0;
 }
 
 .aviso-ultimo-intento {
-  padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  margin-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radio-control);
+  font-size: 0.9rem;
+  margin-top: 1.15rem;
+}
+
+.aviso-ultimo-intento .icono-estado {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 .aviso-ultimo-intento.intento-exitoso {
-  background-color: #f0fdf4;
-  border: 1px solid #86efac;
-  color: #14532d;
+  background-color: var(--estado-exito-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
+  color: var(--estado-exito-texto);
 }
 
 .aviso-ultimo-intento.intento-repaso {
-  background-color: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
+  background-color: var(--estado-alerta-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-alerta-texto) 28%, transparent);
+  color: var(--estado-alerta-texto);
 }
 
 /* Widget de Cliente de Correo Simulado */
 .cliente-correo-simulado {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
+  background-color: var(--superficie-bloque);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-panel);
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
   margin: 1.75rem 0;
 }
 
 .barra-superior-correo {
-  background-color: #f1f5f9;
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  background-color: var(--superficie-tonal);
+  padding: 0.65rem 1.15rem;
+  border-bottom: 1px solid var(--borde-sutil);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -235,59 +242,64 @@
 }
 
 .icono-correo-municipal {
-  font-size: 1rem;
-  line-height: 1;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--color-primario);
+  flex-shrink: 0;
 }
 
 .titulo-ventana-correo {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--texto-secundario);
   margin: 0;
   line-height: 1.2;
 }
 
 .insignia-entorno-seguro {
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #0f766e;
-  background-color: #ccfbf1;
-  border: 1px solid #99f6e4;
-  border-radius: 999px;
-  padding: 0.15rem 0.55rem;
+  color: var(--estado-exito-texto);
+  background-color: var(--estado-exito-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
+  border-radius: 4px;
+  padding: 0.18rem 0.55rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .cabecera-correo-simulado {
-  background-color: #f8fafc;
+  background-color: var(--superficie-base);
   padding: 1.1rem 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--borde-sutil);
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 .campo-correo strong {
-  color: #475569;
+  color: var(--texto-secundario);
   min-width: 60px;
   display: inline-block;
 }
 
 .remitente-destacado {
-  color: #0f172a;
+  color: var(--texto-primario);
   font-weight: 700;
 }
 
 .correo-falso-remitente {
-  color: #334155;
-  font-family: monospace;
+  color: var(--texto-secundario);
+  font-family: var(--fuente-tecnica);
   font-weight: 600;
 }
 
 .asunto-urgente {
-  color: #0f172a;
+  color: var(--texto-primario);
   font-weight: 700;
 }
 
@@ -296,42 +308,42 @@
 }
 
 .texto-correo {
-  color: #1e293b;
+  color: var(--texto-primario);
   line-height: 1.65;
 }
 
 .enlace-simulado-phishing {
-  color: #084c8d;
+  color: var(--color-primario);
   text-decoration: underline;
+  text-underline-offset: 3px;
   word-break: break-all;
-  font-family: monospace;
+  font-family: var(--fuente-tecnica);
   cursor: pointer;
-  padding: 0.1rem 0.2rem;
+  padding: 0.1rem 0.25rem;
   border-radius: 4px;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color var(--transicion-rapida), background-color var(--transicion-rapida);
 }
 
 .enlace-simulado-phishing:hover,
 .enlace-simulado-phishing:focus-visible {
-  color: #b91c1c;
-  background-color: #fee2e2;
-  outline: 2px solid #b91c1c;
-  outline-offset: 1px;
+  color: var(--estado-error-texto);
+  background-color: var(--estado-error-fondo);
+  outline: 3px solid var(--foco-anillo);
+  outline-offset: 2px;
 }
 
 .inspeccion-enlace-alerta {
-  background-color: #fffbeb;
-  border: 1px solid #fde68a;
-  border-radius: 8px;
+  background-color: var(--estado-alerta-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-alerta-texto) 28%, transparent);
+  border-radius: var(--radio-control);
   padding: 0.85rem 1.25rem;
   margin-top: 1.5rem;
-  transition: background-color 0.15s ease;
 }
 
 .inspeccion-enlace-alerta summary {
   cursor: pointer;
   font-weight: 700;
-  color: #78350f;
+  color: var(--estado-alerta-texto);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -340,14 +352,14 @@
 }
 
 .inspeccion-enlace-alerta summary:focus-visible {
-  outline: 2px solid #92400e;
+  outline: 3px solid var(--foco-anillo);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 .inspeccion-enlace-alerta[open] summary {
   margin-bottom: 0.75rem;
-  border-bottom: 1px dashed #fde68a;
+  border-bottom: 1px dashed color-mix(in srgb, var(--estado-alerta-texto) 35%, transparent);
   padding-bottom: 0.5rem;
 }
 
@@ -356,10 +368,12 @@
 }
 
 .inspeccion-enlace-alerta code {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: var(--superficie-bloque);
+  color: var(--estado-alerta-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-alerta-texto) 28%, transparent);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
+  font-family: var(--fuente-tecnica);
   font-weight: 700;
   word-break: break-all;
   display: inline-block;
@@ -368,48 +382,47 @@
 
 .nota-segura {
   margin: 0.35rem 0 0;
-  font-size: 0.82rem;
-  color: #78350f;
+  font-size: 0.84rem;
+  color: var(--estado-alerta-texto);
 }
 
 /* Tarjeta de caso de contexto para taller práctico */
 .tarjeta-caso-contexto {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background-color: var(--superficie-bloque);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-panel);
   padding: 1.5rem;
   margin: 1.5rem 0;
-  border-left: 4px solid #084c8d;
+  border-left: 4px solid var(--color-primario);
 }
 
 .tarjeta-caso-contexto h3 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  color: #0f172a;
+  color: var(--texto-primario);
   font-size: 1.15rem;
 }
 
 .tarjeta-caso-contexto p {
   margin: 0;
-  color: #334155;
+  color: var(--texto-secundario);
   white-space: pre-line;
   line-height: 1.6;
 }
 
 /* Maqueta de Simulación de Dispositivo Móvil */
 .tarjeta-caso-contexto.marco-simulacion-movil {
-  border: 2px solid #cbd5e1;
-  border-left: 6px solid #7c3aed;
-  border-radius: 14px;
-  background-color: #faf5ff;
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+  border: 1px solid var(--borde-fuerte);
+  border-left: 4px solid var(--tema-4-acento);
+  border-radius: var(--radio-panel);
+  background-color: var(--superficie-bloque);
   padding: 0;
   overflow: hidden;
 }
 
 .cabecera-simulacion-movil {
-  background-color: #f3e8ff;
-  border-bottom: 1px solid #e9d5ff;
+  background-color: var(--tema-4-fondo);
+  border-bottom: 1px solid var(--borde-sutil);
   padding: 1rem 1.25rem;
   display: flex;
   align-items: center;
@@ -426,25 +439,25 @@
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #6b21a8;
+  letter-spacing: 0.05em;
+  color: var(--tema-4-acento);
   margin-bottom: 0.2rem;
 }
 
 .titulo-alerta-movil {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #1e1b4b;
+  color: var(--texto-primario);
   margin: 0;
 }
 
 .cuerpo-simulacion-movil {
   padding: 1.25rem 1.5rem;
-  background-color: #ffffff;
+  background-color: var(--superficie-bloque);
 }
 
 .cuerpo-simulacion-movil p {
-  color: #1e293b;
+  color: var(--texto-primario);
   line-height: 1.65;
   white-space: pre-line;
   margin: 0;
@@ -453,18 +466,17 @@
 /* Formulario de opciones de decisión */
 .seccion-formulario-actividad {
   margin-top: 2rem;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 1.75rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  background-color: var(--superficie-bloque);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-panel);
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
 }
 
 .seccion-formulario-actividad h2 {
   font-size: 1.25rem;
   margin-top: 0;
   margin-bottom: 1.25rem;
-  color: #0f172a;
+  color: var(--texto-primario);
 }
 
 .grupo-opciones-actividad {
@@ -483,44 +495,45 @@
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
-  background-color: #f8fafc;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
+  background-color: var(--superficie-base);
+  border: 1.5px solid var(--borde-sutil);
+  border-radius: var(--radio-control);
   padding: 1rem 1.25rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color var(--transicion-rapida), background-color var(--transicion-rapida);
 }
 
 .tarjeta-opcion-decision:hover {
-  background-color: #ffffff;
-  border-color: #94a3b8;
+  background-color: var(--superficie-bloque);
+  border-color: var(--borde-fuerte);
 }
 
 .tarjeta-opcion-decision:has(input:checked),
 .tarjeta-opcion-decision.opcion-activa {
-  background-color: #f0f7ff;
-  border-color: #084c8d;
-  box-shadow: 0 0 0 2px rgba(8, 76, 141, 0.15);
+  background-color: var(--estado-curso-fondo);
+  border-color: var(--color-primario);
+  box-shadow: inset 4px 0 0 var(--color-primario);
 }
 
 .tarjeta-opcion-decision:has(input:focus-visible),
 .tarjeta-opcion-decision:focus-within {
-  outline: 3px solid #084c8d;
+  outline: 3px solid var(--foco-anillo);
   outline-offset: 2px;
-  border-color: #084c8d;
+  border-color: var(--color-primario);
 }
 
 .tarjeta-opcion-decision input[type="radio"] {
   margin-top: 0.25rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: #084c8d;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-primario);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .texto-opcion-decision {
   font-size: 0.98rem;
-  color: #1e293b;
+  color: var(--texto-primario);
   line-height: 1.5;
 }
 
@@ -532,51 +545,23 @@
   padding-top: 0.5rem;
 }
 
-.boton-enviar-actividad {
-  background-color: #084c8d;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.85rem 1.6rem;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.boton-enviar-actividad:hover {
-  background-color: #063868;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(8, 76, 141, 0.25);
-}
-
-.boton-enviar-actividad:active {
-  transform: translateY(0);
-}
-
-.boton-enviar-actividad:focus-visible {
-  outline: 3px solid #084c8d;
-  outline-offset: 2px;
-}
-
 .boton-enviar-actividad:disabled,
 .boton-enviar-actividad[disabled] {
   opacity: 0.65;
   cursor: not-allowed;
-  transform: none;
 }
 
 .caja-login-requerido {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
+  background-color: var(--superficie-tonal);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-panel);
   padding: 1.5rem;
 }
 
 .opcion-deshabilitada {
   opacity: 0.85;
   cursor: not-allowed;
-  background-color: #f1f5f9;
+  background-color: var(--superficie-base);
 }
 
 .opcion-deshabilitada input[type="radio"] {
@@ -586,13 +571,13 @@
 .aviso-registro-actividad {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--borde-sutil);
   text-align: center;
 }
 
 .aviso-registro-actividad p {
   margin: 0 0 1rem;
-  color: #1e293b;
+  color: var(--texto-primario);
 }
 
 .aviso-registro-actividad .acciones-hero {
@@ -603,11 +588,11 @@
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
-  background: #0f2a4a;
-  color: #ffffff;
+  background: var(--superficie-inversa);
+  color: var(--texto-sobre-inversa);
   padding: 0.85rem 1.15rem;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border-radius: var(--radio-control);
+  border: 1px solid rgba(143, 193, 232, 0.35);
   font-size: 0.9rem;
   font-weight: 600;
   z-index: 1000;
@@ -622,21 +607,23 @@
 .btn-cerrar-aviso {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--texto-sobre-inversa);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
-  padding: 0.15rem 0.35rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 4px;
-  opacity: 0.8;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition: background-color var(--transicion-rapida);
 }
 
 .btn-cerrar-aviso:hover,
 .btn-cerrar-aviso:focus-visible {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.15);
-  outline: 2px solid #ffffff;
+  background-color: rgba(255, 255, 255, 0.16);
+  outline: 3px solid var(--acento-azul-claro);
 }
 
 /* Pantalla de Resultados de la Actividad */
@@ -649,26 +636,40 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: 2rem;
-  border-radius: 14px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radio-panel);
   margin-bottom: 2rem;
 }
 
 .banner-resultado-evaluacion.resultado-exito {
-  background-color: #f0fdf4;
-  border: 2px solid #86efac;
-  color: #14532d;
+  background-color: var(--estado-exito-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
+  border-left: 4px solid var(--estado-exito-texto);
+  color: var(--estado-exito-texto);
 }
 
 .banner-resultado-evaluacion.resultado-alerta {
-  background-color: #fef2f2;
-  border: 2px solid #fca5a5;
-  color: #7f1d1d;
+  background-color: var(--estado-error-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-error-texto) 28%, transparent);
+  border-left: 4px solid var(--estado-error-texto);
+  color: var(--estado-error-texto);
 }
 
 .icono-resultado-grande {
-  font-size: 2.75rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radio-control);
+  background: var(--superficie-bloque);
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.icono-resultado-grande .icono-estado {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .insignia-resultado-tipo {
@@ -676,20 +677,19 @@
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   margin-bottom: 0.35rem;
 }
 
 .banner-resultado-evaluacion h1 {
   margin: 0 0 0.35rem;
-  font-size: 1.75rem;
+  font-size: clamp(1.45rem, 2.8vw, 1.75rem);
   color: inherit;
 }
 
 .subtitulo-resultado {
   margin: 0;
-  font-size: 0.92rem;
-  opacity: 0.9;
+  font-size: 0.94rem;
 }
 
 .seccion-analisis-respuesta {
@@ -697,48 +697,47 @@
 }
 
 .tarjeta-eleccion-usuario {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background-color: var(--superficie-bloque);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-panel);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 .tarjeta-eleccion-usuario.eleccion-correcta {
-  border-left: 5px solid #16a34a;
+  border-left: 4px solid var(--estado-exito-texto);
 }
 
 .tarjeta-eleccion-usuario.eleccion-incorrecta {
-  border-left: 5px solid #dc2626;
+  border-left: 4px solid var(--estado-error-texto);
 }
 
 .rotulo-eleccion {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  color: #64748b;
-  letter-spacing: 0.04em;
+  color: var(--texto-meta);
+  letter-spacing: 0.05em;
   margin-bottom: 0.4rem;
 }
 
 .texto-eleccion-marcada {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--texto-primario);
   margin: 0 0 1rem;
 }
 
 .caja-explicacion-pedagogica {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background-color: var(--superficie-tonal);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-control);
   padding: 1rem 1.25rem;
   font-size: 0.95rem;
-  color: #334155;
+  color: var(--texto-secundario);
 }
 
 .caja-explicacion-pedagogica strong {
-  color: #0f172a;
+  color: var(--texto-primario);
 }
 
 .caja-explicacion-pedagogica p {
@@ -747,9 +746,9 @@
 }
 
 .caja-indicios-revelados {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
+  background-color: var(--superficie-bloque);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-panel);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -757,7 +756,7 @@
 .caja-indicios-revelados h3 {
   margin-top: 0;
   font-size: 1.1rem;
-  color: #0f172a;
+  color: var(--texto-primario);
 }
 
 .lista-indicios {
@@ -766,31 +765,43 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  color: #334155;
+  color: var(--texto-secundario);
   font-size: 0.95rem;
 }
 
 .caja-consejo-ciberseguridad {
-  background-color: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 12px;
+  background-color: var(--estado-curso-fondo);
+  border: 1px solid color-mix(in srgb, var(--estado-curso-texto) 28%, transparent);
+  border-left: 4px solid var(--color-primario);
+  border-radius: var(--radio-panel);
   padding: 1.35rem 1.5rem;
   display: flex;
   align-items: flex-start;
   gap: 1rem;
   margin-bottom: 2rem;
-  color: #1e3a8a;
+  color: var(--estado-curso-texto);
 }
 
 .icono-bombilla {
-  font-size: 1.6rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  color: var(--color-primario);
+}
+
+.icono-bombilla .icono-consejo {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .caja-consejo-ciberseguridad p {
   margin: 0.3rem 0 0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.55;
+  color: var(--texto-primario);
 }
 
 .pie-acciones-resultado {
@@ -798,6 +809,6 @@
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
-  padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde-sutil);
 }

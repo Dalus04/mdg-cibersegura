@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "parciales/inicio_macros.html" import pictograma, icono_estado, flecha %}
 
 {% block title %}Resultado de la actividad · {{ actividad.titulo }} · MDG Cibersegura{% endblock %}
 
@@ -17,7 +18,7 @@
     <!-- Banner de Evaluación del Resultado -->
     <header class="banner-resultado-evaluacion {% if es_correcta %}resultado-exito{% else %}resultado-alerta{% endif %}">
       <div class="icono-resultado-grande" aria-hidden="true">
-        {% if es_correcta %}🛡️{% else %}⚠️{% endif %}
+        {{ icono_estado('completado' if es_correcta else 'alerta') }}
       </div>
       <div>
         <span class="insignia-resultado-tipo">
@@ -115,7 +116,7 @@
       <!-- Consejo de ciberseguridad final -->
       {% if configuracion.consejo_final %}
         <div class="caja-consejo-ciberseguridad">
-          <span class="icono-bombilla" aria-hidden="true">💡</span>
+          <span class="icono-bombilla" aria-hidden="true">{{ pictograma(1, 'icono-consejo') }}</span>
           <div>
             <strong>Recomendación preventiva institucional:</strong>
             <p>{{ configuracion.consejo_final }}</p>
@@ -127,7 +128,7 @@
     <!-- Botones de Acción y Navegación -->
     <footer class="pie-acciones-resultado">
       <a class="enlace-accion" href="{{ url_for('aprendizaje.ver_actividad', id_tema=tema.id_tema, id_actividad=actividad.id_actividad) }}">
-        <span aria-hidden="true">🔄</span> Practicar nuevamente
+        Practicar nuevamente {{ flecha() }}
       </a>
       <a class="enlace-secundario" href="{{ url_for('aprendizaje.detalle_tema', id_tema=tema.id_tema) }}">
         Volver a lecciones del tema

@@ -4,7 +4,8 @@
 
 {% block content %}
 <section class="seccion-admin" aria-labelledby="titulo-actividades">
-  <div class="encabezado-seccion">
+  <div class="encabezado-seccion encabezado-admin">
+    <p class="kicker">Administración institucional</p>
     <h1 id="titulo-actividades">Gestión de Actividades y Simulaciones</h1>
     <p class="descripcion-seccion">
       Supervisión de talleres prácticos, escenarios controlados de phishing y efectividad de decisiones ciudadanas.
@@ -14,9 +15,9 @@
   {% include "admin/nav_admin.html" %}
 
   <div class="panel-admin-bloque">
-    <h2>Actividades Registradas ({{ actividades | length }})</h2>
+    <h2 class="numeros-tabulares">Actividades Registradas ({{ actividades | length }})</h2>
     <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de actividades del sistema">
-      <table class="tabla-admin">
+      <table class="tabla-admin numeros-tabulares">
         <thead>
           <tr>
             <th scope="col">ID</th>

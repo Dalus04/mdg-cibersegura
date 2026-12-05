@@ -4,7 +4,8 @@
 
 {% block content %}
 <section class="seccion-admin" aria-labelledby="titulo-contenidos">
-  <div class="encabezado-seccion">
+  <div class="encabezado-seccion encabezado-admin">
+    <p class="kicker">Administración institucional</p>
     <h1 id="titulo-contenidos">Gestión de Contenidos y Temas</h1>
     <p class="descripcion-seccion">
       Administración del catálogo pedagógico institucional, lecciones y estados de publicación.
@@ -43,7 +44,7 @@
         <div class="bloque-lecciones-admin">
           <h3>Lecciones del tema ({{ tema.contenidos | length }})</h3>
           <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de lecciones del tema {{ tema.titulo }}">
-            <table class="tabla-admin">
+            <table class="tabla-admin numeros-tabulares">
               <thead>
                 <tr>
                   <th scope="col">Orden</th>

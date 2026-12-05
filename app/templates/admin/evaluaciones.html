@@ -4,7 +4,8 @@
 
 {% block content %}
 <section class="seccion-admin" aria-labelledby="titulo-evaluaciones">
-  <div class="encabezado-seccion">
+  <div class="encabezado-seccion encabezado-admin">
+    <p class="kicker">Administración institucional</p>
     <h1 id="titulo-evaluaciones">Gestión de Evaluaciones Formativas</h1>
     <p class="descripcion-seccion">
       Supervisión de cuestionarios institucionales, estadísticas de notas sobre 20 puntos y tasas de aprobación.
@@ -14,9 +15,9 @@
   {% include "admin/nav_admin.html" %}
 
   <div class="panel-admin-bloque">
-    <h2>Evaluaciones Registradas ({{ evaluaciones | length }})</h2>
+    <h2 class="numeros-tabulares">Evaluaciones Registradas ({{ evaluaciones | length }})</h2>
     <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de evaluaciones del sistema">
-      <table class="tabla-admin">
+      <table class="tabla-admin numeros-tabulares">
         <thead>
           <tr>
             <th scope="col">ID</th>

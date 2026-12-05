@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "parciales/inicio_macros.html" import icono_estado, flecha %}
 
 {% block title %}{{ evaluacion.titulo }} · {{ tema.titulo }} · MDG Cibersegura{% endblock %}
 
@@ -16,7 +17,7 @@
     <header class="encabezado-evaluacion">
       <div class="metadatos-evaluacion">
         <span class="insignia-tipo-evaluacion">
-          📝 Evaluación formal
+          {{ icono_estado('curso') }} Evaluación formal
         </span>
         <span class="etiqueta-tema-padre">{{ tema.titulo }}</span>
       </div>
@@ -27,7 +28,7 @@
         preguntas de opción múltiple para medir tu aprendizaje y registrar tu avance.
       </p>
 
-      <div class="tarjeta-reglas-evaluacion">
+      <div class="tarjeta-reglas-evaluacion numeros-tabulares">
         <div class="item-regla">
           <strong>Puntaje máximo:</strong> 
           <span>{{ evaluacion.puntaje_maximo|round(0)|int }} puntos</span>
@@ -45,16 +46,16 @@
       {% if mejor_intento %}
         <div class="aviso-intento-previo {% if mejor_intento.aprobado %}previo-aprobado{% else %}previo-desaprobado{% endif %}" role="status">
           {% if mejor_intento.aprobado %}
-            <span class="icono-estado-eval" aria-hidden="true">✓</span>
+            <span class="icono-estado-eval" aria-hidden="true">{{ icono_estado('completado') }}</span>
             <div>
               <strong>¡Ya has aprobado esta evaluación!</strong>
-              <p>Tu mejor calificación registrada es de <strong>{{ mejor_intento.puntaje_obtenido|round(1) }} puntos</strong> el {{ mejor_intento.fecha_intento.strftime('%d/%m/%Y') }}. Puedes volver a rendirla para mejorar tu puntaje.</p>
+              <p>Tu mejor calificación registrada es de <strong class="numeros-tabulares">{{ mejor_intento.puntaje_obtenido|round(1) }} puntos</strong> el {{ mejor_intento.fecha_intento.strftime('%d/%m/%Y') }}. Puedes volver a rendirla para mejorar tu puntaje.</p>
             </div>
           {% else %}
-            <span class="icono-estado-eval" aria-hidden="true">⚠️</span>
+            <span class="icono-estado-eval" aria-hidden="true">{{ icono_estado('alerta') }}</span>
             <div>
               <strong>Aún no has superado el puntaje mínimo</strong>
-              <p>Tu mejor calificación actual es de <strong>{{ mejor_intento.puntaje_obtenido|round(1) }} puntos</strong> (necesitas al menos {{ evaluacion.puntaje_minimo|round(0)|int }} puntos). ¡Vuelve a intentarlo!</p>
+              <p>Tu mejor calificación actual es de <strong class="numeros-tabulares">{{ mejor_intento.puntaje_obtenido|round(1) }} puntos</strong> (necesitas al menos {{ evaluacion.puntaje_minimo|round(0)|int }} puntos). ¡Vuelve a intentarlo!</p>
             </div>
           {% endif %}
         </div>
@@ -67,14 +68,14 @@
 
         {% if error_formulario %}
           <div class="alerta alerta-error alerta-eval-incompleta" role="alert" tabindex="-1" id="alerta-formulario-eval">
-            <strong>⚠️ Cuestionario incompleto:</strong>
+            <strong>{{ icono_estado('alerta') }} Cuestionario incompleto:</strong>
             <p>{{ error_formulario }} Por favor, responde las preguntas señaladas antes de enviar.</p>
           </div>
         {% endif %}
 
         <div class="barra-estado-evaluacion" role="status" aria-live="polite">
-          <div class="info-progreso-preguntas">
-            <span class="icono-progreso-preguntas" aria-hidden="true">📊</span>
+          <div class="info-progreso-preguntas numeros-tabulares">
+            <span class="icono-progreso-preguntas" aria-hidden="true">{{ icono_estado('curso') }}</span>
             <span>Avance del cuestionario: <strong id="contador-respondidas">0</strong> de <strong>{{ evaluacion.preguntas|length }}</strong> preguntas respondidas</span>
           </div>
           <div class="barra-avance-eval" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="{{ evaluacion.preguntas|length }}" aria-label="Progreso de respuestas">
@@ -88,7 +89,7 @@
             {% set falta_esta_pregunta = respuestas_previas and not valor_previo %}
             <fieldset class="tarjeta-pregunta-evaluacion {% if falta_esta_pregunta %}pregunta-incompleta{% endif %}">
               <legend class="cabecera-pregunta-evaluacion">
-                <div class="meta-pregunta-legend">
+                <div class="meta-pregunta-legend numeros-tabulares">
                   <span class="numero-pregunta">Pregunta {{ loop.index }} de {{ evaluacion.preguntas|length }}</span>
                   <span class="valor-pregunta">{{ pregunta.puntaje|round(0)|int }} pts</span>
                 </div>
@@ -97,7 +98,7 @@
 
               {% if falta_esta_pregunta %}
                 <div class="aviso-pregunta-requerida" role="alert">
-                  <span>⚠️ Falta responder esta pregunta obligatoria</span>
+                  {{ icono_estado('alerta') }} <span>Falta responder esta pregunta obligatoria</span>
                 </div>
               {% endif %}
 
@@ -124,7 +125,7 @@
 
         <div class="pie-formulario-evaluacion">
           <button type="submit" class="boton-enviar-evaluacion" id="btn-enviar-evaluacion">
-            Enviar respuestas y calificar evaluación →
+            Enviar respuestas y calificar evaluación {{ flecha() }}
           </button>
           <a class="enlace-secundario" href="{{ url_for('aprendizaje.detalle_tema', id_tema=tema.id_tema) }}">
             Volver a lecciones del tema

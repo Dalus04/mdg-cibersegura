@@ -18,7 +18,7 @@
   <article class="tema-detalle">
     <header class="encabezado-tema-hero tema-t{{ variante }}">
       <div class="texto-encabezado-tema">
-        <span class="etiqueta-orden">Tema {{ tema.orden }}</span>
+        <p class="kicker">Módulo formativo · Tema {{ tema.orden }}</p>
         <h1>{{ tema.titulo }}</h1>
         {% if tema.descripcion %}
           <p class="introduccion-tema">{{ tema.descripcion }}</p>
@@ -29,9 +29,8 @@
             <div class="info-progreso-tema">
               <span class="texto-resumen-avance numeros-tabulares"><strong>Tu avance:</strong> {{ progreso_tema.completadas }} de {{ progreso_tema.total }} completadas ({{ progreso_tema.porcentaje }}%)</span>
               {% if progreso_tema.completado %}
-                <span class="insignia-progreso-completo" role="status">
-                  {{ icono_estado('completado') }}
-                  <span aria-hidden="true">✓</span> Lecciones completadas
+                <span class="insignia-progreso-completo estado estado-exito" role="status">
+                  {{ icono_estado('completado') }} Lecciones completadas
                 </span>
               {% endif %}
             </div>
@@ -51,7 +50,7 @@
     <section aria-labelledby="titulo-lecciones" class="seccion-lecciones-tema">
       <header class="cabecera-seccion-lecciones">
         <div>
-          <span class="insignia-institucional">Etapa 1 · Lecciones teóricas</span>
+          <p class="kicker">Etapa 1 · Lecciones teóricas</p>
           <h2 id="titulo-lecciones">Lecciones del tema</h2>
         </div>
       </header>
@@ -74,16 +73,15 @@
                       </a>
                     </h3>
                     {% if es_comp %}
-                      <span class="insignia-leccion-completada" role="status">
-                        {{ icono_estado('completado') }}
-                        <span aria-hidden="true">✓</span> Completada
+                      <span class="insignia-leccion-completada estado estado-exito" role="status">
+                        {{ icono_estado('completado') }} Completada
                       </span>
                     {% endif %}
                   </div>
                 </div>
               </div>
-              <span class="enlace-accion {% if es_comp %}enlace-repasar{% elif not es_siguiente %}enlace-pendiente{% endif %}" aria-hidden="true">
-                {% if es_comp %}Repasar lección{% else %}Leer lección →{% endif %}
+              <span class="{% if es_comp or not es_siguiente %}enlace-secundario{% else %}enlace-accion{% endif %}" aria-hidden="true">
+                {% if es_comp %}Repasar lección{% else %}Leer lección {{ flecha() }}{% endif %}
               </span>
             </li>
           {% endfor %}
@@ -96,7 +94,7 @@
     {% if actividades %}
       <section aria-labelledby="titulo-actividades" class="seccion-actividades-tema">
         <header class="cabecera-seccion-actividades">
-          <span class="insignia-institucional">Etapa 2 · Práctica y simulación</span>
+          <p class="kicker">Etapa 2 · Práctica y simulación</p>
           <h2 id="titulo-actividades">Actividades y simulaciones del tema</h2>
           <p>Aplica tus conocimientos teóricos en situaciones controladas de seguridad digital.</p>
         </header>
@@ -116,12 +114,12 @@
                 </span>
                 {% if superada %}
                   {% if intento and intento.resultado != 'exitoso' %}
-                    <span class="badge-progreso badge-completado" role="status">{{ icono_estado('completado') }} <span aria-hidden="true">✓</span> Realizado con éxito (Último intento: en práctica)</span>
+                    <span class="estado estado-exito" role="status">{{ icono_estado('completado') }} Realizado con éxito (Último intento: en práctica)</span>
                   {% else %}
-                    <span class="badge-progreso badge-completado" role="status">{{ icono_estado('completado') }} <span aria-hidden="true">✓</span> Realizado con éxito</span>
+                    <span class="estado estado-exito" role="status">{{ icono_estado('completado') }} Realizado con éxito</span>
                   {% endif %}
                 {% elif intento %}
-                  <span class="badge-progreso badge-alerta" role="status">{{ icono_estado('alerta') }} Requiere práctica</span>
+                  <span class="estado estado-alerta" role="status">{{ icono_estado('alerta') }} Requiere práctica</span>
                 {% endif %}
               </div>
 
@@ -132,8 +130,8 @@
               </h3>
 
               <div class="pie-tarjeta-actividad">
-                <a class="enlace-accion {% if superada %}enlace-secundario-actividad{% endif %}" href="{{ url_for('aprendizaje.ver_actividad', id_tema=tema.id_tema, id_actividad=act.id_actividad) }}" aria-label="{{ 'Repetir' if intento else 'Comenzar' }} actividad: {{ act.titulo }}">
-                  {% if intento %}Repetir actividad{% else %}Comenzar actividad →{% endif %}
+                <a class="{% if superada %}enlace-secundario{% else %}enlace-accion{% endif %}" href="{{ url_for('aprendizaje.ver_actividad', id_tema=tema.id_tema, id_actividad=act.id_actividad) }}" aria-label="{{ 'Repetir' if intento else 'Comenzar' }} actividad: {{ act.titulo }}">
+                  {% if intento %}Repetir actividad{% else %}Comenzar actividad {{ flecha() }}{% endif %}
                 </a>
               </div>
             </article>
@@ -145,7 +143,7 @@
     {% if evaluacion %}
       <section aria-labelledby="titulo-evaluacion-tema" class="seccion-evaluacion-tema">
         <header class="cabecera-seccion-evaluaciones">
-          <span class="insignia-institucional">Etapa 3 · Evaluación formativa</span>
+          <p class="kicker">Etapa 3 · Evaluación formativa</p>
           <h2 id="titulo-evaluacion-tema">Evaluación formal del tema</h2>
           <p>Mide tus competencias de ciberseguridad completando el cuestionario oficial de comprobación.</p>
         </header>
@@ -191,7 +189,7 @@
                     </div>
                   </div>
                   <span class="nota-leyenda">
-                    {% if mejor_intento_eval.aprobado %}{{ icono_estado('completado') }} ✓ Aprobado{% else %}{{ icono_estado('alerta') }} Requiere repaso{% endif %}
+                    {% if mejor_intento_eval.aprobado %}{{ icono_estado('completado') }} Aprobado{% else %}{{ icono_estado('alerta') }} Requiere repaso{% endif %}
                   </span>
                 </div>
               </div>
@@ -205,12 +203,12 @@
               </a>
               {% if ultimo_intento_eval %}
                 <a class="enlace-ver-resultado" href="{{ url_for('aprendizaje.resultado_evaluacion', id_tema=tema.id_tema, id_intento=ultimo_intento_eval.id_intento_evaluacion) }}">
-                  Ver último resultado →
+                  Ver último resultado {{ flecha() }}
                 </a>
               {% endif %}
             {% else %}
               <a class="boton-iniciar-evaluacion" href="{{ url_for('aprendizaje.ver_evaluacion', id_tema=tema.id_tema) }}">
-                Rendir evaluación →
+                Rendir evaluación {{ flecha() }}
               </a>
             {% endif %}
           </footer>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "parciales/inicio_macros.html" import icono_estado, flecha %}
 
 {% block title %}Resultado de la evaluación · {{ evaluacion.titulo }} · MDG Cibersegura{% endblock %}
 
@@ -17,7 +18,7 @@
     <!-- Banner Principal de Calificación -->
     <header class="banner-resultado-calificacion {% if intento.aprobado %}calificacion-aprobada{% else %}calificacion-desaprobada{% endif %}">
       <div class="icono-resultado-gran icono-resultado-evaluacion" aria-hidden="true">
-        {% if intento.aprobado %}🎓{% else %}📋{% endif %}
+        {{ icono_estado('completado' if intento.aprobado else 'alerta') }}
       </div>
 
       <div class="cuerpo-resultado-banner info-resultado-banner">
@@ -33,7 +34,7 @@
           {% endif %}
         </h1>
 
-        <div class="fila-puntajes-banner">
+        <div class="fila-puntajes-banner numeros-tabulares">
           <div class="caja-puntaje-obtenido">
             <span class="etiqueta-bloque etiqueta-puntaje">Puntaje obtenido</span>
             <span class="valor-bloque valor-puntaje">{{ intento.puntaje_obtenido|round(1) }} <small>/ {{ evaluacion.puntaje_maximo|round(0)|int }}</small></span>
@@ -69,7 +70,7 @@
                   <span class="badge-acierto fallo acierto-no">✗ Incorrecta (0 pts)</span>
                 {% endif %}
               </div>
-              <span class="orden-pregunta-res">Pregunta {{ loop.index }}</span>
+              <span class="orden-pregunta-res numeros-tabulares">Pregunta {{ loop.index }}</span>
             </header>
 
             <h3 class="enunciado-pregunta-resultado enunciado-pregunta-res">{{ pregunta.enunciado }}</h3>
@@ -110,25 +111,25 @@
       {% if intento.aprobado %}
         {% if siguiente_tema %}
           <a class="enlace-accion" href="{{ url_for('aprendizaje.detalle_tema', id_tema=siguiente_tema.id_tema) }}">
-            Continuar al siguiente tema: {{ siguiente_tema.titulo }} →
+            Continuar al siguiente tema: {{ siguiente_tema.titulo }} {{ flecha() }}
           </a>
         {% else %}
           <a class="enlace-accion" href="{{ url_for('aprendizaje.lista_temas') }}">
-            Explorar más temas educativos →
+            Explorar más temas educativos {{ flecha() }}
           </a>
         {% endif %}
         <a class="enlace-secundario" href="{{ url_for('aprendizaje.detalle_tema', id_tema=tema.id_tema) }}">
           Volver a lecciones del tema
         </a>
         <a class="enlace-secundario" href="{{ url_for('aprendizaje.ver_evaluacion', id_tema=tema.id_tema) }}">
-          🔄 Rendir evaluación nuevamente
+          Rendir evaluación nuevamente
         </a>
         <a class="enlace-secundario" href="{{ url_for('aprendizaje.mi_progreso') }}">
           Consultar mi progreso global
         </a>
       {% else %}
         <a class="enlace-accion" href="{{ url_for('aprendizaje.ver_evaluacion', id_tema=tema.id_tema) }}">
-          🔄 Rendir evaluación nuevamente
+          Rendir evaluación nuevamente {{ flecha() }}
         </a>
         <a class="enlace-secundario" href="{{ url_for('aprendizaje.detalle_tema', id_tema=tema.id_tema) }}">
           Repasar lecciones del tema
