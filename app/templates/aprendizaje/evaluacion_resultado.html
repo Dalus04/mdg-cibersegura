@@ -16,7 +16,7 @@
 
   <article class="resultado-evaluacion-contenedor">
     <!-- Banner Principal de Calificación -->
-    <header class="banner-resultado-calificacion {% if intento.aprobado %}calificacion-aprobada{% else %}calificacion-desaprobada{% endif %}">
+    <header id="resumen-resultado" tabindex="-1" class="banner-resultado-calificacion {% if intento.aprobado %}calificacion-aprobada{% else %}calificacion-desaprobada{% endif %}">
       <div class="icono-resultado-gran icono-resultado-evaluacion" aria-hidden="true">
         {{ icono_estado('completado' if intento.aprobado else 'alerta') }}
       </div>

@@ -16,7 +16,7 @@
 
   <article class="resultado-actividad-contenedor">
     <!-- Banner de Evaluación del Resultado -->
-    <header class="banner-resultado-evaluacion {% if es_correcta %}resultado-exito{% else %}resultado-alerta{% endif %}">
+    <header id="resumen-resultado" tabindex="-1" class="banner-resultado-evaluacion {% if es_correcta %}resultado-exito{% else %}resultado-alerta{% endif %}">
       <div class="icono-resultado-grande" aria-hidden="true">
         {{ icono_estado('completado' if es_correcta else 'alerta') }}
       </div>

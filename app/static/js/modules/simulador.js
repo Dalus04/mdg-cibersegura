@@ -14,13 +14,13 @@ import { anunciar } from './accesibilidad.js';
  * Muestra una alerta flotante accesible de inspección segura.
  * @param {string} mensaje 
  */
-function mostrarAvisoSeguridad(mensaje) {
+function mostrarAvisoSeguridad(mensaje, elementoOrigen = null) {
   let avisoExistente = document.getElementById('aviso-simulacion-temporal');
   if (!avisoExistente) {
     avisoExistente = document.createElement('div');
     avisoExistente.id = 'aviso-simulacion-temporal';
     avisoExistente.className = 'aviso-simulacion-alerta';
-    avisoExistente.setAttribute('aria-hidden', 'true');
+    avisoExistente.setAttribute('role', 'status');
     document.body.appendChild(avisoExistente);
   }
 
@@ -29,12 +29,28 @@ function mostrarAvisoSeguridad(mensaje) {
     <button type="button" class="btn-cerrar-aviso" aria-label="Cerrar aviso de simulación">×</button>
   `;
 
+  const cerrarAviso = () => {
+    clearTimeout(window.__mdgAvisoTimer);
+    document.removeEventListener('keydown', manejarEscape);
+    if (avisoExistente && avisoExistente.parentNode) {
+      avisoExistente.remove();
+    }
+    if (elementoOrigen && typeof elementoOrigen.focus === 'function') {
+      elementoOrigen.focus();
+    }
+  };
+
+  const manejarEscape = (e) => {
+    if (e.key === 'Escape') {
+      cerrarAviso();
+    }
+  };
+
+  document.addEventListener('keydown', manejarEscape);
+
   const btnCerrar = avisoExistente.querySelector('.btn-cerrar-aviso');
   if (btnCerrar) {
-    btnCerrar.addEventListener('click', () => {
-      clearTimeout(window.__mdgAvisoTimer);
-      avisoExistente.remove();
-    });
+    btnCerrar.addEventListener('click', cerrarAviso);
   }
 
   // Anuncio para tecnologías de asistencia vía anunciador centralizado
@@ -42,10 +58,11 @@ function mostrarAvisoSeguridad(mensaje) {
 
   clearTimeout(window.__mdgAvisoTimer);
   window.__mdgAvisoTimer = setTimeout(() => {
-    if (avisoExistente && avisoExistente.parentNode) {
+    if (avisoExistente && avisoExistente.parentNode && !avisoExistente.contains(document.activeElement)) {
+      document.removeEventListener('keydown', manejarEscape);
       avisoExistente.remove();
     }
-  }, 4500);
+  }, 6000);
 }
 
 /**
@@ -62,7 +79,7 @@ function initInspeccionEnlaces() {
     if (el.tagName.toLowerCase() === 'a') {
       el.addEventListener('click', (e) => {
         e.preventDefault();
-        mostrarAvisoSeguridad('🛡️ Enlace simulado: Recuerde no hacer clic en enlaces no verificados en correos reales.');
+        mostrarAvisoSeguridad('🛡️ Enlace simulado: Recuerde no hacer clic en enlaces no verificados en correos reales.', el);
       });
     }
 

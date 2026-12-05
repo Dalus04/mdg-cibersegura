@@ -78,7 +78,7 @@ export function initEvaluaciones() {
       setTimeout(() => {
         btn.disabled = true;
         btn.setAttribute('aria-busy', 'true');
-        btn.textContent = 'Calificando evaluación... ⏳';
+        btn.textContent = 'Calificando evaluación...';
       }, 10);
     }
   });

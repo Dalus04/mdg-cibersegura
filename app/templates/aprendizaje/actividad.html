@@ -134,7 +134,7 @@
         <form action="{{ url_for('aprendizaje.resolver_actividad', id_tema=tema.id_tema, id_actividad=actividad.id_actividad) }}" method="post" class="form-decision-actividad">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-          <fieldset class="grupo-opciones-actividad" aria-labelledby="titulo-decision">
+          <fieldset class="grupo-opciones-actividad">
             <legend class="sr-only">{{ configuracion.pregunta or 'Selecciona tu alternativa' }}</legend>
 
             <div class="lista-opciones-radios">
@@ -166,10 +166,10 @@
         <div class="caja-login-requerido">
           <div class="lista-opciones-radios modo-exploratorio" aria-label="Alternativas en modo lectura previa">
             {% for opcion in configuracion.opciones %}
-              <div class="tarjeta-opcion-decision opcion-deshabilitada">
+              <label class="tarjeta-opcion-decision opcion-deshabilitada" for="opcion_anonima_{{ opcion.id }}">
                 <input type="radio" id="opcion_anonima_{{ opcion.id }}" disabled aria-disabled="true">
                 <span class="texto-opcion-decision">{{ opcion.texto }}</span>
-              </div>
+              </label>
             {% endfor %}
           </div>
           <div class="aviso-registro-actividad">
