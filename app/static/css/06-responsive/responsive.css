@@ -24,10 +24,6 @@
     padding: 1.75rem;
   }
 
-  .tarjeta-progreso-tema {
-    grid-template-columns: 200px 1fr;
-  }
-
   .seccion-modulos-prioritarios .modulos-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -315,14 +311,6 @@
 
   .caja-progreso-tema {
     max-width: 100%;
-  }
-
-  .tarjeta-progreso-tema {
-    grid-template-columns: 1fr;
-  }
-
-  .contenedor-miniatura-progreso {
-    height: 160px;
   }
 
   .cabecera-item-progreso {

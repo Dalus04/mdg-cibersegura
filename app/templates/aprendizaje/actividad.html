@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "parciales/inicio_macros.html" import pictograma, icono_estado, flecha %}
 
 {% block title %}{{ actividad.titulo }} · {{ tema.titulo }} · MDG Cibersegura{% endblock %}
 
@@ -17,9 +18,9 @@
       <div class="metadatos-actividad">
         <span class="insignia-tipo-actividad tipo-{{ actividad.tipo }}">
           {% if actividad.tipo == 'simulacion' %}
-            🛡️ Simulación en entorno seguro
+            {{ pictograma(2, 'icono-tipo-actividad') }} Simulación en entorno seguro
           {% else %}
-            ⚙️ Taller práctico interactivo
+            {{ pictograma(7, 'icono-tipo-actividad') }} Taller práctico interactivo
           {% endif %}
         </span>
         <span class="etiqueta-tema-padre">{{ tema.titulo }}</span>
@@ -33,12 +34,15 @@
 
       {% if ultimo_intento %}
         <div class="aviso-ultimo-intento {% if ultimo_intento.resultado == 'exitoso' %}intento-exitoso{% else %}intento-repaso{% endif %}" role="status">
-          <strong>Tu último intento:</strong> 
-          {% if ultimo_intento.resultado == 'exitoso' %}
-            ✓ Completado con éxito el {{ ultimo_intento.fecha_intento.strftime('%d/%m/%Y') }}. Puedes volver a practicar tantas veces como desees.
-          {% else %}
-            ⚠️ Requiere práctica. Realizado el {{ ultimo_intento.fecha_intento.strftime('%d/%m/%Y') }}. ¡Intenta nuevamente!
-          {% endif %}
+          {{ icono_estado('completado' if ultimo_intento.resultado == 'exitoso' else 'alerta') }}
+          <div>
+            <strong>Tu último intento:</strong> 
+            {% if ultimo_intento.resultado == 'exitoso' %}
+              Completado con éxito el {{ ultimo_intento.fecha_intento.strftime('%d/%m/%Y') }}. Puedes volver a practicar tantas veces como desees.
+            {% else %}
+              Requiere práctica. Realizado el {{ ultimo_intento.fecha_intento.strftime('%d/%m/%Y') }}. ¡Intenta nuevamente!
+            {% endif %}
+          </div>
         </div>
       {% endif %}
     </header>
@@ -53,10 +57,10 @@
         <section class="cliente-correo-simulado" aria-labelledby="titulo-visor-simulado">
           <div class="barra-superior-correo">
             <div class="icono-y-titulo-correo">
-              <span class="icono-correo-municipal" aria-hidden="true">✉️</span>
+              {{ pictograma(2, 'icono-correo-municipal') }}
               <h3 id="titulo-visor-simulado" class="titulo-ventana-correo">Bandeja de entrada — Simulador de Ciberseguridad</h3>
             </div>
-            <span class="insignia-entorno-seguro" aria-hidden="true">🛡️ Entorno seguro</span>
+            <span class="insignia-entorno-seguro" aria-hidden="true">{{ icono_estado('completado') }} Entorno seguro</span>
           </div>
 
           <div class="cabecera-correo-simulado">
@@ -151,7 +155,7 @@
 
           <div class="acciones-formulario-actividad">
             <button type="submit" class="boton-enviar-actividad enlace-accion">
-              Confirmar y evaluar decisión →
+              Confirmar y evaluar decisión {{ flecha() }}
             </button>
             <a class="enlace-secundario" href="{{ url_for('aprendizaje.detalle_tema', id_tema=tema.id_tema) }}">
               Volver al tema

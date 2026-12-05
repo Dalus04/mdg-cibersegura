@@ -8,12 +8,14 @@ from sqlalchemy.orm import selectinload
 from app.extensions import db
 from app.models.entities import (
     Actividad,
+    Alternativa,
     Contenido,
     Evaluacion,
     IntentoActividad,
     IntentoEvaluacion,
     Pregunta,
     ProgresoContenido,
+    Respuesta,
     Rol,
     Tema,
     Usuario,
@@ -31,10 +33,29 @@ class AdminService:
             select(Usuario).options(selectinload(Usuario.rol)).order_by(Usuario.fecha_registro.desc())
         ).all()
         total_usuarios = len(usuarios)
-        total_ciudadanos = sum(1 for u in usuarios if u.rol and u.rol.nombre == "ciudadano")
+        ids_ciudadanos = {u.id_usuario for u in usuarios if u.rol and u.rol.nombre == "ciudadano"}
+        total_ciudadanos = len(ids_ciudadanos)
         total_administradores = sum(1 for u in usuarios if u.rol and u.rol.nombre == "administrador")
         usuarios_activos = sum(1 for u in usuarios if u.is_active)
         usuarios_inactivos = total_usuarios - usuarios_activos
+
+        usuarios_con_lecturas = set(
+            db.session.scalars(
+                select(ProgresoContenido.id_usuario).where(ProgresoContenido.completado.is_(True)).distinct()
+            ).all()
+        )
+        usuarios_con_actividades = set(
+            db.session.scalars(select(IntentoActividad.id_usuario).distinct()).all()
+        )
+        usuarios_con_evaluaciones = set(
+            db.session.scalars(select(IntentoEvaluacion.id_usuario).distinct()).all()
+        )
+        participantes_ciudadanos = len(
+            (usuarios_con_lecturas | usuarios_con_actividades | usuarios_con_evaluaciones) & ids_ciudadanos
+        )
+        tasa_participacion_ciudadana = (
+            round((participantes_ciudadanos / total_ciudadanos) * 100, 1) if total_ciudadanos > 0 else 0.0
+        )
         ultimos_usuarios = [
             {
                 "id_usuario": u.id_usuario,
@@ -114,6 +135,19 @@ class AdminService:
             else 0.0
         )
 
+        filas_respuestas = db.session.execute(
+            select(IntentoEvaluacion.id_evaluacion, Alternativa.es_correcta)
+            .join(Respuesta, Respuesta.id_intento_evaluacion == IntentoEvaluacion.id_intento_evaluacion)
+            .join(Alternativa, Alternativa.id_alternativa == Respuesta.id_alternativa)
+        ).all()
+        total_respuestas_evaluaciones = len(filas_respuestas)
+        respuestas_correctas_evaluaciones = sum(1 for _, es_ok in filas_respuestas if es_ok)
+        tasa_respuestas_correctas = (
+            round((respuestas_correctas_evaluaciones / total_respuestas_evaluaciones) * 100, 1)
+            if total_respuestas_evaluaciones > 0
+            else 0.0
+        )
+
         # 5. Desglose detallado por Tema
         temas_metricas = []
         for tema in temas:
@@ -156,16 +190,51 @@ class AdminService:
             intentos_eval_tema = 0
             aprobados_eval_tema = 0
             promedio_eval_tema = 0.0
+            tasa_resp_correctas_tema = 0.0
+            usuarios_eval_tema: set[int] = set()
             if evaluacion_tema:
                 intentos_de_esta_eval = [
                     i for i in intentos_eval if i.id_evaluacion == evaluacion_tema.id_evaluacion
                 ]
                 intentos_eval_tema = len(intentos_de_esta_eval)
                 aprobados_eval_tema = sum(1 for i in intentos_de_esta_eval if i.aprobado)
+                usuarios_eval_tema = {i.id_usuario for i in intentos_de_esta_eval}
                 if intentos_eval_tema > 0:
                     promedio_eval_tema = round(
                         sum(i.puntaje_obtenido for i in intentos_de_esta_eval) / intentos_eval_tema, 2
                     )
+                resp_tema = [es_ok for id_ev, es_ok in filas_respuestas if id_ev == evaluacion_tema.id_evaluacion]
+                if resp_tema:
+                    tasa_resp_correctas_tema = round(
+                        (sum(1 for es_ok in resp_tema if es_ok) / len(resp_tema)) * 100, 1
+                    )
+
+            usuarios_lect_tema = (
+                set(
+                    db.session.scalars(
+                        select(ProgresoContenido.id_usuario)
+                        .where(
+                            ProgresoContenido.id_contenido.in_(ids_lecciones),
+                            ProgresoContenido.completado.is_(True),
+                        )
+                        .distinct()
+                    ).all()
+                )
+                if ids_lecciones
+                else set()
+            )
+            usuarios_act_tema = (
+                set(
+                    db.session.scalars(
+                        select(IntentoActividad.id_usuario)
+                        .where(IntentoActividad.id_actividad.in_(ids_actividades))
+                        .distinct()
+                    ).all()
+                )
+                if ids_actividades
+                else set()
+            )
+            participantes_tema = len(usuarios_lect_tema | usuarios_act_tema | usuarios_eval_tema)
 
             temas_metricas.append(
                 {
@@ -183,6 +252,8 @@ class AdminService:
                     "intentos_evaluacion": intentos_eval_tema,
                     "aprobados_evaluacion": aprobados_eval_tema,
                     "promedio_evaluacion": promedio_eval_tema,
+                    "participantes_unicos": participantes_tema,
+                    "tasa_respuestas_correctas": tasa_resp_correctas_tema,
                 }
             )
 
@@ -193,6 +264,8 @@ class AdminService:
                 "administradores": total_administradores,
                 "activos": usuarios_activos,
                 "inactivos": usuarios_inactivos,
+                "participantes": participantes_ciudadanos,
+                "tasa_participacion": tasa_participacion_ciudadana,
                 "ultimos_registros": ultimos_usuarios,
             },
             "contenidos": {
@@ -216,6 +289,9 @@ class AdminService:
                 "intentos_aprobados": intentos_aprobados,
                 "promedio_general": promedio_evaluaciones,
                 "tasa_aprobacion": tasa_aprobacion_evaluaciones,
+                "total_respuestas": total_respuestas_evaluaciones,
+                "respuestas_correctas": respuestas_correctas_evaluaciones,
+                "tasa_respuestas_correctas": tasa_respuestas_correctas,
             },
             "temas": temas_metricas,
         }

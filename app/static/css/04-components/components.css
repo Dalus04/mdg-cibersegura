@@ -37,28 +37,28 @@
 
 .mensaje {
   padding: 0.85rem 1.25rem;
-  border-radius: 6px;
+  border-radius: var(--radio-control);
   margin-bottom: 0.75rem;
   font-weight: 600;
   font-size: 0.95rem;
 }
 
 .mensaje-exito {
-  background-color: #ecfdf5;
-  color: var(--exito);
-  border: 1px solid #a7f3d0;
+  background-color: var(--estado-exito-fondo);
+  color: var(--estado-exito-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
 }
 
 .mensaje-error {
-  background-color: #fef2f2;
-  color: var(--error);
-  border: 1px solid #fecaca;
+  background-color: var(--estado-error-fondo);
+  color: var(--estado-error-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-error-texto) 28%, transparent);
 }
 
 .mensaje-info {
-  background-color: #eff6ff;
-  color: var(--enlace);
-  border: 1px solid #bfdbfe;
+  background-color: var(--estado-curso-fondo);
+  color: var(--estado-curso-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-curso-texto) 28%, transparent);
 }
 
 /* Confinamiento de mensajes flash al ancho de la tarjeta en autenticación */
@@ -70,11 +70,13 @@ body:has(.contenedor-formulario-auth) .mensajes {
 
 /* Botones y acciones */
 .enlace-accion,
-.enlace-secundario {
+.enlace-secundario,
+.boton-primario {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  font: inherit;
   font-weight: 600;
   padding: 0.55rem 1.15rem;
   min-height: 2.75rem;
@@ -84,21 +86,25 @@ body:has(.contenedor-formulario-auth) .mensajes {
   cursor: pointer;
 }
 
-.enlace-accion {
+.enlace-accion,
+.boton-primario {
   background: var(--color-primario);
   color: #ffffff;
   border: 2px solid var(--color-primario);
 }
 
 .enlace-accion:hover,
-.enlace-accion:focus {
+.enlace-accion:focus,
+.boton-primario:hover,
+.boton-primario:focus {
   background: var(--color-primario-hover);
   border-color: var(--color-primario-hover);
   color: #ffffff;
 }
 
 .enlace-accion:focus-visible,
-.enlace-secundario:focus-visible {
+.enlace-secundario:focus-visible,
+.boton-primario:focus-visible {
   outline: 3px solid var(--foco-anillo);
   outline-offset: 2px;
 }
@@ -126,11 +132,10 @@ body:has(.contenedor-formulario-auth) .mensajes {
 .tarjeta-formulario {
   width: 100%;
   max-width: var(--ancho-formulario);
-  background: #ffffff;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  padding: 2.25rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  background: var(--superficie-bloque);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-panel);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .campo-checkbox {
@@ -144,7 +149,7 @@ body:has(.contenedor-formulario-auth) .mensajes {
 .campo-checkbox input[type="checkbox"] {
   width: 1.15rem;
   height: 1.15rem;
-  accent-color: var(--enlace);
+  accent-color: var(--color-primario);
   cursor: pointer;
 }
 
@@ -152,7 +157,7 @@ body:has(.contenedor-formulario-auth) .mensajes {
   display: inline;
   margin-bottom: 0;
   font-weight: 500;
-  color: #475569;
+  color: var(--texto-secundario);
   font-size: 0.92rem;
   cursor: pointer;
 }
@@ -177,18 +182,27 @@ body:has(.contenedor-formulario-auth) .mensajes {
 }
 
 .encabezado-formulario {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--borde-sutil);
   margin-bottom: 1.5rem;
 }
 
-.encabezado-formulario h1 {
-  font-size: 1.85rem;
-  margin: 0.25rem 0 0.5rem;
+.encabezado-formulario .kicker {
+  margin-bottom: 0.45rem;
 }
 
-.encabezado-formulario p {
+.encabezado-formulario h1 {
+  font-size: clamp(1.55rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.45rem;
+}
+
+.encabezado-formulario p:not(.kicker) {
   color: var(--texto-secundario);
   margin: 0;
   font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .campo {
@@ -199,7 +213,7 @@ body:has(.contenedor-formulario-auth) .mensajes {
   display: block;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--texto-primario);
   margin-bottom: 0.35rem;
 }
 
@@ -208,32 +222,35 @@ body:has(.contenedor-formulario-auth) .mensajes {
   font: inherit;
   font-size: 1rem;
   padding: 0.65rem 0.85rem;
+  min-height: 2.75rem;
   border: 1.5px solid var(--borde-fuerte);
-  border-radius: 6px;
-  background: #ffffff;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  border-radius: var(--radio-control);
+  background: var(--superficie-bloque);
+  color: var(--texto-primario);
+  transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida);
 }
 
 .campo input:focus {
-  outline: none;
-  border-color: var(--enlace);
-  box-shadow: 0 0 0 3px rgba(8, 76, 141, 0.2);
+  border-color: var(--color-primario);
+  outline: 3px solid var(--foco-anillo);
+  outline-offset: 1px;
 }
 
 .campo input:focus-visible {
-  outline: 3px solid var(--foco-anillo, #0284c7);
+  outline: 3px solid var(--foco-anillo);
   outline-offset: 1px;
-  border-color: var(--enlace);
+  border-color: var(--color-primario);
 }
 
 /* Estado de campo inválido (WCAG 2.2 SC 3.3.1) */
 .campo input[aria-invalid="true"] {
-  border-color: var(--error);
-  box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.15);
+  border-color: var(--estado-error-texto);
+  background-color: var(--estado-error-fondo);
 }
 
+.campo input[aria-invalid="true"]:focus,
 .campo input[aria-invalid="true"]:focus-visible {
-  outline: 3px solid var(--error);
+  outline: 3px solid var(--estado-error-texto);
   outline-offset: 1px;
 }
 
@@ -244,33 +261,35 @@ body:has(.contenedor-formulario-auth) .mensajes {
 }
 
 .campo-password-wrap input {
-  padding-right: 2.75rem;
+  padding-right: 3rem;
 }
 
 .boton-toggle-password {
   position: absolute;
-  right: 0.5rem;
+  right: 0.15rem;
   top: 50%;
   transform: translateY(-50%);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   background: transparent;
   border: none;
-  border-radius: 4px;
-  color: #64748b;
+  border-radius: var(--radio-control);
+  color: var(--texto-secundario);
   padding: 0.35rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s;
+  transition: color var(--transicion-rapida);
 }
 
 .boton-toggle-password:hover {
-  color: var(--enlace);
+  color: var(--color-primario);
 }
 
 .boton-toggle-password:focus-visible {
-  outline: 2px solid var(--foco-anillo, #0284c7);
-  outline-offset: 1px;
+  outline: 3px solid var(--foco-anillo);
+  outline-offset: -2px;
 }
 
 .boton-toggle-password .icono-ojo-tachado {
@@ -304,35 +323,37 @@ body:has(.contenedor-formulario-auth) .mensajes {
 }
 
 .fila-submit input[type="submit"],
-button[type="submit"] {
+.fila-submit button[type="submit"] {
   width: 100%;
+  min-height: 2.75rem;
   font: inherit;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
-  background: var(--enlace);
+  background: var(--color-primario);
   color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio-control);
+  padding: 0.7rem 1.25rem;
   cursor: pointer;
-  transition: background-color 0.15s ease-in-out;
+  transition: background-color var(--transicion-rapida), border-color var(--transicion-rapida);
 }
 
 .fila-submit input[type="submit"]:hover,
 .fila-submit input[type="submit"]:focus,
-button[type="submit"]:hover,
-button[type="submit"]:focus {
-  background: var(--enlace-hover);
+.fila-submit button[type="submit"]:hover,
+.fila-submit button[type="submit"]:focus {
+  background: var(--color-primario-hover);
+  border-color: var(--color-primario-hover);
 }
 
 .fila-submit input[type="submit"]:focus-visible,
-button[type="submit"]:focus-visible {
-  outline: 3px solid var(--foco-anillo, #0284c7);
+.fila-submit button[type="submit"]:focus-visible {
+  outline: 3px solid var(--foco-anillo);
   outline-offset: 2px;
 }
 
 .pie-formulario {
-  border-top: 1px solid var(--borde);
+  border-top: 1px solid var(--borde-sutil);
   margin-top: 1.5rem;
   padding-top: 1rem;
   text-align: center;
@@ -342,6 +363,13 @@ button[type="submit"]:focus-visible {
 
 .pie-formulario p {
   margin: 0;
+}
+
+.pie-formulario a,
+.enlace-olvido a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Componentes de progreso genéricos */
@@ -370,47 +398,49 @@ button[type="submit"]:focus-visible {
 .insignia-progreso-completo {
   display: inline-flex;
   align-items: center;
-  background-color: #dcfce7;
-  color: #15803d;
-  font-size: 0.75rem;
+  gap: 0.3rem;
+  background-color: var(--estado-exito-fondo);
+  color: var(--estado-exito-texto);
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid #bbf7d0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
 }
 
 .badge-progreso {
   display: inline-flex;
   align-items: center;
-  font-size: 0.75rem;
+  gap: 0.3rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
 .badge-completado {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
+  background-color: var(--estado-exito-fondo);
+  color: var(--estado-exito-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
 }
 
 .badge-en-progreso {
-  background-color: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
+  background-color: var(--estado-curso-fondo);
+  color: var(--estado-curso-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-curso-texto) 28%, transparent);
 }
 
 .badge-no-iniciado {
-  background-color: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background-color: var(--superficie-tonal);
+  color: var(--texto-secundario);
+  border: 1px solid var(--borde-sutil);
 }
 
 .badge-alerta,
 .badge-repaso {
-  background-color: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fde68a;
+  background-color: var(--estado-alerta-fondo);
+  color: var(--estado-alerta-texto);
+  border: 1px solid color-mix(in srgb, var(--estado-alerta-texto) 28%, transparent);
 }
 

@@ -620,25 +620,17 @@
   border: 1px solid color-mix(in srgb, var(--estado-exito-texto) 28%, transparent);
 }
 
-.item-leccion .enlace-accion {
+.item-leccion .enlace-accion,
+.item-leccion .enlace-secundario {
   pointer-events: none;
   flex-shrink: 0;
 }
 
-.enlace-repasar,
-.enlace-pendiente {
-  background-color: transparent !important;
-  color: var(--color-primario) !important;
-  border: 1.5px solid var(--borde-fuerte) !important;
-}
-
-.item-leccion:hover .enlace-repasar,
-.item-leccion:focus-within .enlace-repasar,
-.item-leccion:hover .enlace-pendiente,
-.item-leccion:focus-within .enlace-pendiente {
-  background-color: var(--superficie-tonal) !important;
-  border-color: var(--color-primario) !important;
-  color: var(--color-primario) !important;
+.item-leccion:hover .enlace-secundario,
+.item-leccion:focus-within .enlace-secundario {
+  background-color: var(--superficie-tonal);
+  border-color: var(--color-primario);
+  color: var(--color-primario);
 }
 
 .cuerpo-item-leccion h3 a {
@@ -923,6 +915,9 @@
 }
 
 .form-estado-progreso .boton-completar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   width: auto;
   background-color: var(--color-primario);
   color: #ffffff;
@@ -1057,7 +1052,8 @@
   min-height: 2.5rem;
   font-size: 0.92rem;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   padding: 0.5rem 0.9rem;
   color: var(--color-primario);
   border: 1px solid transparent;
